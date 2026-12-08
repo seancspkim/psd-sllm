@@ -13,7 +13,6 @@ pip install -r requirements.txt
 Download the M-DFlash draft model:
 
 ```bash
-pip install modelscope
 modelscope download --model fvliang/Qwen3-8B-MDFlash --local_dir checkpoints/mdflash
 ```
 
@@ -31,12 +30,10 @@ Test how many target forward GPUs a single parallel draft GPU can support withou
 
 ## todos
 
-- Implement multi-GPU setup: 1 GPU dedicated to drafting and all other GPUs dedicated to target 
-- Optimize so that per GPU target forward pass latency is unchanged
-- Schedule backbone computations (launching one each time it is required or possibly combining a few and performing them in parallel, eg by communicating where all target forward passes stand)
-- Benchmark on ~8x GPUs against all GPUs dedicated to DSpark (fast non-parallel SD framework), and against baseline (without SD)
-- Benchmark 1 to 1 setup on same hardware
-- Profile ~8x GPU setup to estimate how many target GPUs a single draft GPU can support without slowing down any target GPU
+- Implement 1 to 7 GPU setup
+- Schedule backbone computations for best efficiency
+- Run benchmarks against 8X non-parallel SD setups
+- Profile against 1 to 1 GPU setup vs 1 to 7 and estimate the num of target GPUs a single draft GPU can handle without slowing them down
 
 ## acknowledgments
 
