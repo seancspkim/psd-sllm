@@ -12,7 +12,7 @@ from torch.profiler import record_function
 
 dtype = torch.bfloat16
 TARGET_ID = "Qwen/Qwen3-8B"
-DRAFT_ID = "fvliang/Qwen3-8B-MDFlash"
+DRAFT_ID = "checkpoints/mdflash"
 maxlen = 2048 # max length of response
 
 def parse_args():
