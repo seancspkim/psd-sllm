@@ -1,0 +1,22 @@
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Loading weights:   0%|          | 0/64 [00:00<?, ?it/s]Loading weights: 100%|██████████| 64/64 [00:00<00:00, 12467.97it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1502.90it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11269.77it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1507.22it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10566.13it/s]
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-5046.qdstrm'
+[1/1] [0%                          ] n2_g1.nsys-repProcessing events...
+[1/1] [0%                          ] n2_g1.nsys-rep[1/1] [5%                          ] n2_g1.nsys-rep[1/1] [=======37%                  ] n2_g1.nsys-rep[1/1] [=======38%                  ] n2_g1.nsys-rep[1/1] [========40%                 ] n2_g1.nsys-rep[1/1] [=================72%        ] n2_g1.nsys-rep[1/1] [===================81%      ] n2_g1.nsys-rep[1/1] [========================100%] n2_g1.nsys-rep[1/1] [========================100%] n2_g1.nsys-rep
+
+Number of generated tokens: 512
+Time elapsed: 1.933s
+Aggregate throughput: 264.89 tok/s
+Throughput per GPU: 88.30 tok/s
+Throughput per target: 132.44 tok/s
+Avg tokens/round: 3.368
+Generated:
+    /home/ubuntu/psd-sllm/results/profiles/n2_g1.nsys-rep

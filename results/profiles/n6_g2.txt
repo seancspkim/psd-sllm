@@ -1,0 +1,30 @@
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Loading weights:   0%|          | 0/64 [00:00<?, ?it/s]Loading weights: 100%|██████████| 64/64 [00:00<00:00, 13796.34it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1660.32it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11776.70it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1651.43it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11431.67it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1695.08it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10835.89it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1453.13it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10650.52it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1580.85it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 10817.05it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1535.81it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11128.29it/s]
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/tmp/nsys-report-ec15.qdstrm'
+[1/1] [0%                          ] n6_g2.nsys-repProcessing events...
+[1/1] [0%                          ] n6_g2.nsys-rep[1/1] [==18%                       ] n6_g2.nsys-rep[1/1] [=15%                        ] n6_g2.nsys-rep[1/1] [12%                         ] n6_g2.nsys-rep[1/1] [11%                         ] n6_g2.nsys-rep[1/1] [12%                         ] n6_g2.nsys-rep[1/1] [===24%                      ] n6_g2.nsys-rep[1/1] [====25%                     ] n6_g2.nsys-rep[1/1] [=======37%                  ] n6_g2.nsys-rep[1/1] [==========48%               ] n6_g2.nsys-rep[1/1] [=============60%            ] n6_g2.nsys-rep[1/1] [=================72%        ] n6_g2.nsys-rep[1/1] [===================80%      ] n6_g2.nsys-rep[1/1] [========================100%] n6_g2.nsys-rep[1/1] [========================100%] n6_g2.nsys-rep
+
+Number of generated tokens: 1536
+Time elapsed: 3.234s
+Aggregate throughput: 474.96 tok/s
+Throughput per GPU: 67.85 tok/s
+Throughput per target: 79.16 tok/s
+Avg tokens/round: 3.116
+Generated:
+    /home/ubuntu/psd-sllm/results/profiles/n6_g2.nsys-rep

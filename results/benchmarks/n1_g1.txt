@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/64 [00:00<?, ?it/s]Loading weights: 100%|██████████| 64/64 [00:00<00:00, 15224.33it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1504.09it/s]
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11520.83it/s]
+
+Number of generated tokens: 102679
+Time elapsed: 847.523s
+Aggregate throughput: 121.15 tok/s
+Throughput per GPU: 60.58 tok/s
+Throughput per target: 121.15 tok/s
+Avg tokens/round: 3.673
