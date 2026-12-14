@@ -41,6 +41,8 @@ python bench.py \
     --requests 303 --max-new-tokens 512
 ```
 
+This uses `--targets` target GPUs and batches their draft into groups of size `--group-size` or smaller. Different groups execute independently on the shared draft GPU using separate CUDA streams.
+
 ## Profiling
 
 To run profiling, e.g. on 8 GPUs (1 draft GPU, 7 target GPUs):
@@ -76,7 +78,14 @@ This profiles parallel speculative decoding with a shared drafter using NVIDIA N
 ├── prepare.py                    # Prepare benchmark dataset
 ├── profiling.sh                  # Profile parallel speculative decoding with a shared drafter
 ├── psd_evaluator.py              # Evaluator: parallel speculative decoding
-└── requirements.txt
+├── requirements.txt
+└── results
+    ├── benchmarks                # Benchmark results
+    ├── profiles                  # Nsight Systems reports and SQLite traces
+    ├── contention_summary.txt    # Draft execution overlap and contention stats
+    ├── environment.txt           # Hardware and software config
+    ├── profile_summary.txt       # CUDA graph execution latency stats
+    └── run.log                   # Run log
 ```
 
 ## Acknowledgements
