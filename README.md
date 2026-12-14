@@ -91,7 +91,6 @@ nsys export \
 ├── eval_datasets                 # Benchmark datasets
 ├── model.py                      # Parallel speculative decoding framework
 ├── prepare.py                    # Prepare benchmark dataset
-├── profiling.py                  # Profiler for vanilla parallel speculative decoding (1:1)
 ├── psd_evaluator.py              # Evaluator: parallel speculative decoding
 └── requirements.txt
 ```
