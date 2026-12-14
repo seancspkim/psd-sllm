@@ -52,7 +52,7 @@ def main(local_rank: int, args):
     if local_rank == 0:
         print(json.dumps(args, indent=4, cls=CustomJSONEncoder), flush=True)
     if args.psd:
-        from bench import PSDEvaluator
+        from psd_evaluator import PSDEvaluator
         evaluator_cls = PSDEvaluator
     else:
         draft_config = AutoConfig.from_pretrained(args.draft_name_or_path)

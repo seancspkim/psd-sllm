@@ -29,10 +29,11 @@ def encode(tokenizer, prompt):
     return conv
 
 def synchronize(model):
-    """ Synchronize target and draft devices """
-    torch.cuda.synchronize(model.target_device)
-    if model.draft_device != model.target_device:
-        torch.cuda.synchronize(model.draft_device)
+    model.target_stream.synchronize()
+    model.draft_stream.synchronize()
+    model.verification_stream.synchronize()
+    torch.cuda.current_stream(model.target_device).synchronize()
+    torch.cuda.current_stream(model.draft_device).synchronize()
 
 def get_cache(model, required_capacity):
     """ Get kv cache and its captured CUDA graphs """

@@ -16,7 +16,7 @@ dtype = torch.bfloat16
 # vanilla parallel speculative decoding
 class PSD(nn.Module):
 
-    def __init__(self, target_model, draft_model):
+    def __init__(self, target_model, draft_model, target_device="cuda:0", draft_device="cuda:1"):
         super().__init__()
         # -----------------------------------------------------------------------------
         # setup
@@ -27,8 +27,8 @@ class PSD(nn.Module):
         self.draft_model.config._attn_implementation = "sdpa"
 
         # device
-        self.target_device = torch.device("cuda:0")
-        self.draft_device = torch.device("cuda:1")
+        self.target_device = torch.device(target_device)
+        self.draft_device = torch.device(draft_device)
         self.target_model.to(self.target_device)
         self.draft_model.to(self.draft_device)
 
@@ -144,12 +144,22 @@ class PSD(nn.Module):
 
     @torch.inference_mode()
     def capture_target_graph(self, cache, verification_idx, verification_block):
-        """ Capture target model's verification forward pass """
+        """Capture target verification and cache position updates."""
+
         self.static_verification_block = verification_block.clone()
-        self.static_verification_indices = torch.arange(BLOCK + 1, device=self.target_device).unsqueeze(0) + verification_idx
+        self.static_target_verify_idx = torch.tensor(verification_idx, device=self.target_device, dtype=torch.long)
+        self.static_target_offsets = torch.arange(BLOCK + 1, device=self.target_device).unsqueeze(0)
+        self.static_verification_indices = (self.static_target_offsets + self.static_target_verify_idx)
         self.static_kv_indices = torch.arange(cache.layers[0].keys.shape[-2], device=self.target_device)
-        self.static_attn_mask = (self.static_kv_indices[None, None, None, :] <= self.static_verification_indices[:, None, :, None]) # causal attention
+        self.static_attn_mask = (self.static_kv_indices[None, None, None, :] <= self.static_verification_indices[:, None, :, None])
+
         def target_forward():
+            self.static_verification_indices.copy_(self.static_target_offsets + self.static_target_verify_idx)
+            self.static_attn_mask.copy_(self.static_kv_indices[None, None, None, :] <= self.static_verification_indices[:, None, :, None])
+
+            for layer in cache.layers:
+                layer.cumulative_length.copy_(self.static_target_verify_idx)
+
             target_output = self.target_model(
                 input_ids=self.static_verification_block,
                 position_ids=self.static_verification_indices,
@@ -158,41 +168,34 @@ class PSD(nn.Module):
                 use_cache=True,
                 output_hidden_states=True,
             )
+
             target_probs = F.softmax(target_output.logits.float(), dim=-1)
-            return target_output, target_probs
-        # warmup
+            target_context = extract_context_feature(target_output.hidden_states, LAYERS)
+            return target_output, target_probs, target_context
+
         with torch.cuda.stream(self.target_stream):
             for _ in range(3):
-                # reset kv cache write position
-                for layer in cache.layers:
-                    layer.cumulative_length.fill_(verification_idx)
                 target_forward()
-            # reset kv cache write position
-            for layer in cache.layers:
-                layer.cumulative_length.fill_(verification_idx)
+
         self.target_stream.synchronize()
         self.target_graph = torch.cuda.CUDAGraph()
+
         with torch.cuda.graph(self.target_graph, stream=self.target_stream):
-            self.static_target_output, self.static_target_probs = target_forward()
+            self.static_target_output, self.static_target_probs, self.static_target_context = target_forward()
+
 
     @torch.inference_mode()
     def replay_target_graph(self, cache, verification_idx, verification_block):
-        """ Replay the captured target CUDA graph """
-        # capture graph if not yet captured
+        """Replay verification with updated static inputs."""
+
         if self.target_graph is None:
-            self.capture_target_graph(cache, verification_idx, verification_block) 
-        # update buffers
+            self.capture_target_graph(cache, verification_idx, verification_block)
+
         self.static_verification_block.copy_(verification_block)
-        self.static_verification_indices.copy_(torch.arange(BLOCK + 1, device=self.target_device)[None] + verification_idx)
-        self.static_attn_mask.copy_(
-            self.static_kv_indices[None, None, None, :]
-            <= self.static_verification_indices[:, None, :, None]
-        )
-        # reset kv cache write position
-        for layer in cache.layers:
-            layer.cumulative_length.fill_(verification_idx)
-        # replay captured CUDA graph with updated buffers and return outputs
+        self.static_target_verify_idx.fill_(verification_idx)
+
         self.target_graph.replay()
+
         return self.static_target_output, self.static_target_probs
 
     @torch.inference_mode()
