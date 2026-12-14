@@ -93,6 +93,10 @@ This profiles parallel speculative decoding with a shared drafter using NVIDIA N
 - This repository builds on [DeepSpec](https://github.com/deepseek-ai/DeepSpec).
 - The implementation of parallel speculative decoding is based on [DPara: When Parallel Drafter Meets Parallel Speculative Decoding](https://arxiv.org/abs/2609.27396) (Liu et al., 2026).
 
+## AI tool use
+
+- Debugging (`bench.py`), profiling execution, and organizing results (`results/`).
+
 ## License
 
 MIT
