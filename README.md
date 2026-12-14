@@ -43,33 +43,16 @@ python bench.py \
 
 ## Profiling
 
-To run profiling:
+To run profiling, e.g. on 8 GPUs (1 draft GPU, 7 target GPUs):
 
 ```bash
-mkdir -p profiles
-
-nsys profile \
-    --trace=cuda,nvtx \
-    --sample=none \
-    --cuda-graph-trace=graph \
-    --capture-range=cudaProfilerApi \
-    --capture-range-end=stop \
-    -o profiles/psd_7x1 \
-    python bench.py \
-        --targets 7 --group-size 7 \
-        --prompt "Explain quantum mechanics." \
-        --requests 14 --max-new-tokens 512 \
-        --profile
+bash profiling.sh 7
 ```
 
-This profiles parallel speculative decoding with a shared drafter using NVIDIA Nsight Systems, e.g. on 8 GPUs (1 draft GPU, 7 target GPUs), and generates `profiles/psd_7x1.nsys-rep`. To export it for analysis:
+This profiles parallel speculative decoding with a shared drafter using NVIDIA Nsight Systems and generates:
 
-```bash
-nsys export \
-    --type sqlite \
-    --output profiles/psd_7x1.sqlite \
-    profiles/psd_7x1.nsys-rep
-```
+1. `profiles/psd_7x1.nsys-rep`
+2. `profiles/psd_7x1.sqlite`
 
 ## File structure
 
@@ -91,6 +74,7 @@ nsys export \
 ├── eval_datasets                 # Benchmark datasets
 ├── model.py                      # Parallel speculative decoding framework
 ├── prepare.py                    # Prepare benchmark dataset
+├── profiling.sh                  # Profile parallel speculative decoding with a shared drafter
 ├── psd_evaluator.py              # Evaluator: parallel speculative decoding
 └── requirements.txt
 ```
