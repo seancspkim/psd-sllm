@@ -353,7 +353,7 @@ def main():
     if args.profile:
         torch.cuda.profiler.stop()
 
-    ntokens = sum(x[0] for x in results)
+    ntokens = sum(x[0] for x in results) # number of tokens generated
     nrounds = sum(x[1] for x in results)
 
     print(f"\nNumber of generated tokens: {ntokens}")
