@@ -41,7 +41,16 @@ python bench.py \
     --requests 303 --max-new-tokens 512
 ```
 
-This uses `--targets` target GPUs and batches their draft into groups of size `--group-size` or smaller. Different groups execute independently on the shared draft GPU using separate CUDA streams.
+This uses `--targets` target GPUs and batches their draft into groups of size `--group-size` or smaller. Different groups execute independently on the shared draft GPU using separate CUDA streams. For evaluating across multiple configurations, e.g. 2 to 8 GPUs without batched drafting:
+
+```bash
+for n in {1..7}; do
+    python bench.py \
+        --targets "$n" --group-size 1 \
+        --dataset eval_datasets/mini_bench.jsonl \
+        --requests 303 --max-new-tokens 512
+done
+```
 
 ## Profiling
 
@@ -88,14 +97,14 @@ This profiles parallel speculative decoding with a shared drafter using NVIDIA N
     └── run.log                   # Run log
 ```
 
+## AI use
+
+- Debugging (`bench.py`), profiling execution, and organizing results (`results/`).
+
 ## Acknowledgements
 
 - This repository builds on [DeepSpec](https://github.com/deepseek-ai/DeepSpec).
 - The implementation of parallel speculative decoding is based on [DPara: When Parallel Drafter Meets Parallel Speculative Decoding](https://arxiv.org/abs/2609.27396) (Liu et al., 2026).
-
-## AI tool use
-
-- Debugging (`bench.py`), profiling execution, and organizing results (`results/`).
 
 ## License
 
