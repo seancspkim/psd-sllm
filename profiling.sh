@@ -1,8 +1,12 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
 n=$1
-mkdir -p profiles
+dataset="eval_datasets/mini_bench.jsonl"
+requests=$(wc -l < "$dataset")
+mkdir -p profiles/batched
+
+out="profiles/batched/n${n}_g${n}"
 
 nsys profile \
     --trace=cuda,nvtx \
@@ -10,14 +14,16 @@ nsys profile \
     --cuda-graph-trace=graph \
     --capture-range=cudaProfilerApi \
     --capture-range-end=stop \
-    -o "profiles/psd_${n}x1" \
+    -o "$out" \
     python bench.py \
-        --targets "$n" --group-size "$n" \
-        --prompt "Explain quantum mechanics." \
-        --requests $((2*n)) --max-new-tokens 512 \
+        --targets "$n" \
+        --group-size "$n" \
+        --dataset "$dataset" \
+        --requests "$requests" \
+        --max-new-tokens 512 \
         --profile
 
 nsys export \
     --type sqlite \
-    --output "profiles/psd_${n}x1.sqlite" \
-    "profiles/psd_${n}x1.nsys-rep"
+    --output "${out}.sqlite" \
+    "${out}.nsys-rep"

@@ -1,5 +1,6 @@
 """
 Benchmark parallel speculative decoding with one GPU dedicated to draft, and all others for individual targets.
+Batched drafting version.
 """
 
 import argparse
