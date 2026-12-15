@@ -1,26 +1,0 @@
-WARNING: CPU context switch tracing not supported, disabling.
-Try the 'nsys status --environment' command to learn more.
-
-Loading weights:   0%|          | 0/64 [00:00<?, ?it/s]Loading weights: 100%|██████████| 64/64 [00:00<00:00, 13430.50it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1558.18it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11168.91it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1499.04it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11099.35it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1563.29it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11334.42it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1510.15it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11225.93it/s]
-Capture range started in the application.
-Capture range ended in the application.
-Generating '/tmp/nsys-report-dc94.qdstrm'
-[1/1] [0%                          ] n4_g4.nsys-repProcessing events...
-[1/1] [0%                          ] n4_g4.nsys-rep[1/1] [=17%                        ] n4_g4.nsys-rep[1/1] [=16%                        ] n4_g4.nsys-rep[1/1] [==18%                       ] n4_g4.nsys-rep[1/1] [==19%                       ] n4_g4.nsys-rep[1/1] [==20%                       ] n4_g4.nsys-rep[1/1] [==21%                       ] n4_g4.nsys-rep[1/1] [=======39%                  ] n4_g4.nsys-rep[1/1] [============56%             ] n4_g4.nsys-rep[1/1] [=================73%        ] n4_g4.nsys-rep[1/1] [===================81%      ] n4_g4.nsys-rep[1/1] [========================100%] n4_g4.nsys-rep[1/1] [========================100%] n4_g4.nsys-rep
-
-Number of generated tokens: 1024
-Time elapsed: 2.491s
-Aggregate throughput: 411.11 tok/s
-Throughput per GPU: 82.22 tok/s
-Throughput per target: 102.78 tok/s
-Avg tokens/round: 3.103
-Generated:
-    /home/ubuntu/psd-sllm/results/profiles/n4_g4.nsys-rep

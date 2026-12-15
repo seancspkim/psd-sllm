@@ -1,32 +1,0 @@
-WARNING: CPU context switch tracing not supported, disabling.
-Try the 'nsys status --environment' command to learn more.
-
-Loading weights:   0%|          | 0/64 [00:00<?, ?it/s]Loading weights: 100%|██████████| 64/64 [00:00<00:00, 13759.57it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1662.95it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11165.26it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1587.31it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 12161.29it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1731.90it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11426.44it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1692.75it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9256.95it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1438.97it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9771.68it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1612.20it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11268.71it/s]
-Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 1556.79it/s]
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11485.33it/s]
-Capture range started in the application.
-Capture range ended in the application.
-Generating '/tmp/nsys-report-0604.qdstrm'
-[1/1] [0%                          ] n7_g7.nsys-repProcessing events...
-[1/1] [0%                          ] n7_g7.nsys-rep[1/1] [11%                         ] n7_g7.nsys-rep[1/1] [10%                         ] n7_g7.nsys-rep[1/1] [11%                         ] n7_g7.nsys-rep[1/1] [12%                         ] n7_g7.nsys-rep[1/1] [===22%                      ] n7_g7.nsys-rep[1/1] [=====32%                    ] n7_g7.nsys-rep[1/1] [=========43%                ] n7_g7.nsys-rep[1/1] [===========53%              ] n7_g7.nsys-rep[1/1] [==============63%           ] n7_g7.nsys-rep[1/1] [=================73%        ] n7_g7.nsys-rep[1/1] [===================80%      ] n7_g7.nsys-rep[1/1] [========================100%] n7_g7.nsys-rep[1/1] [========================100%] n7_g7.nsys-rep
-
-Number of generated tokens: 1792
-Time elapsed: 3.065s
-Aggregate throughput: 584.69 tok/s
-Throughput per GPU: 73.09 tok/s
-Throughput per target: 83.53 tok/s
-Avg tokens/round: 3.090
-Generated:
-    /home/ubuntu/psd-sllm/results/profiles/n7_g7.nsys-rep

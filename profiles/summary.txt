@@ -1,0 +1,87 @@
+=== BATCHED ===
+N=1, rounds=14377
+  Backbone mean: 6.743 ms
+  Backbone max: 6.763 ms
+  Target mean: 27.724 ms
+  Target max: 32.170 ms
+  Refinement mean: 1.761 ms
+N=2, rounds=7101
+  Backbone mean: 9.386 ms
+  Backbone max: 9.430 ms
+  Target mean: 27.706 ms
+  Target max: 32.093 ms
+  Refinement mean: 1.861 ms
+N=3, rounds=4660
+  Backbone mean: 10.707 ms
+  Backbone max: 12.537 ms
+  Target mean: 27.732 ms
+  Target max: 32.169 ms
+  Refinement mean: 1.623 ms
+N=4, rounds=3608
+  Backbone mean: 13.159 ms
+  Backbone max: 15.299 ms
+  Target mean: 27.740 ms
+  Target max: 32.254 ms
+  Refinement mean: 1.684 ms
+N=5, rounds=2822
+  Backbone mean: 16.264 ms
+  Backbone max: 18.935 ms
+  Target mean: 27.747 ms
+  Target max: 32.240 ms
+  Refinement mean: 1.750 ms
+N=6, rounds=2334
+  Backbone mean: 18.193 ms
+  Backbone max: 21.076 ms
+  Target mean: 27.745 ms
+  Target max: 32.279 ms
+  Refinement mean: 1.838 ms
+N=7, rounds=1955
+  Backbone mean: 22.042 ms
+  Backbone max: 25.557 ms
+  Target mean: 27.744 ms
+  Target max: 32.279 ms
+  Refinement mean: 1.908 ms
+
+=== INDEPENDENT ===
+N=1, rounds=14377
+  Backbone mean: 6.743 ms
+  Backbone max: 6.760 ms
+  Target mean: 27.725 ms
+  Target max: 32.188 ms
+  Mean draft-to-draft overlap: 100.00%
+N=2, rounds=7290
+  Backbone mean: 8.743 ms
+  Backbone max: 10.367 ms
+  Target mean: 27.722 ms
+  Target max: 32.139 ms
+  Mean draft-to-draft overlap: 94.63%
+N=3, rounds=4652
+  Backbone mean: 11.309 ms
+  Backbone max: 13.550 ms
+  Target mean: 27.739 ms
+  Target max: 32.164 ms
+  Mean draft-to-draft overlap: 93.40%
+N=4, rounds=3592
+  Backbone mean: 14.195 ms
+  Backbone max: 17.043 ms
+  Target mean: 27.732 ms
+  Target max: 32.144 ms
+  Mean draft-to-draft overlap: 93.32%
+N=5, rounds=2762
+  Backbone mean: 16.878 ms
+  Backbone max: 20.103 ms
+  Target mean: 27.745 ms
+  Target max: 32.184 ms
+  Mean draft-to-draft overlap: 91.27%
+N=6, rounds=2383
+  Backbone mean: 19.346 ms
+  Backbone max: 23.643 ms
+  Target mean: 27.745 ms
+  Target max: 32.293 ms
+  Mean draft-to-draft overlap: 89.63%
+N=7, rounds=1968
+  Backbone mean: 22.121 ms
+  Backbone max: 27.435 ms
+  Target mean: 27.737 ms
+  Target max: 32.286 ms
+  Mean draft-to-draft overlap: 88.70%
