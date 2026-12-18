@@ -73,6 +73,7 @@ done
 │   │   ├── dspark                # Evaluator: DSpark, DFlash
 │   │   └── eagle3                # Evaluator: EAGLE-3
 │   └── ...
+├── deliverables                  # Final project paper and presentation
 ├── engine.py                     # Inference engine
 ├── eval.py                       # Evaluate
 ├── eval_ar.py                    # Evaluate autoregressive baseline
@@ -86,8 +87,13 @@ done
 └── profiles
     ├── batched                   # Batched drafting profiles
     ├── independent               # Independent drafting profiles
-    └── environment.txt           # Hardware and software config
+    ├── environment.txt           # Hardware and software config
+    └── summary.txt               # Profiling results
 ```
+
+## Team Information
+
+T14 — Sean Kim (dk3058)
 
 ## AI use
 
